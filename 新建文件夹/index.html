@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梁金华的博客 | 学号30</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        /* 主体内容 */
+        .hero {
+            padding: 5rem 0 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .student-id {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+        
+        /* 主要内容区域 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2.5rem;
+            padding: 3rem 0;
+        }
+        
+        .blog-posts {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--secondary-color);
+        }
+        
+        .post {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .post:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .post-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary-color);
+        }
+        
+        .post-meta {
+            display: flex;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .post-meta span {
+            margin-right: 1rem;
+        }
+        
+        .post-meta i {
+            margin-right: 0.3rem;
+        }
+        
+        .post-excerpt {
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .read-more {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .read-more:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+        
+        /* 侧边栏 */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-me h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            display: block;
+            border: 5px solid #f0f0f0;
+        }
+        
+        .about-me p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .contact-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        .categories ul {
+            list-style: none;
+        }
+        
+        .categories li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .categories li:last-child {
+            border-bottom: none;
+        }
+        
+        .categories a {
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: color 0.3s;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .categories a:hover {
+            color: var(--primary-color);
+        }
+        
+        .categories span {
+            background-color: #f0f0f0;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* 底部 */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 0;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                padding: 0.8rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .post-title {
+                font-size: 1.3rem;
+            }
+            
+            .card, .blog-posts {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-blog"></i>
+                    <span>梁金华</span>博客
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#blog">博客</a></li>
+                    <li><a href="#about">关于我</a></li>
+                    <li><a href="#contact">联系</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>梁金华</h1>
+            <p class="hero-subtitle">数据科学与大数据技术4班 | 学生 | 技术爱好者</p>
+            <div class="student-id">学号：30</div>
+            <p style="max-width: 700px; margin: 1.5rem auto 0; color: #555;">
+                欢迎来到我的个人博客，这里记录了我的学习笔记、项目经验和生活感悟。我正在学习Web开发、数据结构和算法等计算机科学知识。
+            </p>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 博客文章 -->
+            <main class="blog-posts" id="blog">
+                <h2 class="section-title">最新文章</h2>
+                
+                <article class="post">
+                    <h3 class="post-title">Web前端开发入门指南</h3>
+                    <div class="post-meta">
+                        <span><i class="far fa-calendar-alt"></i> 2023年10月15日</span>
+                        <span><i class="far fa-folder"></i> 前端开发</span>
+                        <span><i class="far fa-comments"></i> 12 评论</span>
+                    </div>
+                    <p class="post-excerpt">
+                        在这篇文章中，我将分享Web前端开发的基础知识，包括HTML、CSS和JavaScript的核心概念。对于初学者来说，理解这些基础技术是构建现代网页应用的第一步...
+                    </p>
+                    <a href="#" class="read-more">阅读更多 <i class="fas fa-arrow-right"></i></a>
+                </article>
+                
+                <article class="post">
+                    <h3 class="post-title">JavaScript闭包原理与应用</h3>
+                    <div class="post-meta">
+                        <span><i class="far fa-calendar-alt"></i> 2023年10月8日</span>
+                        <span><i class="far fa-folder"></i> JavaScript</span>
+                        <span><i class="far fa-comments"></i> 8 评论</span>
+                    </div>
+                    <p class="post-excerpt">
+                        闭包是JavaScript中一个重要的概念，也是面试中经常被问到的问题。本文将详细解释闭包的原理、使用场景以及常见的应用模式，帮助您更好地理解这一概念...
+                    </p>
+                    <a href="#" class="read-more">阅读更多 <i class="fas fa-arrow-right"></i></a>
+                </article>
+                
+                <article class="post">
+                    <h3 class="post-title">响应式网页设计实践</h3>
+                    <div class="post-meta">
+                        <span><i class="far fa-calendar-alt"></i> 2023年9月28日</span>
+                        <span><i class="far fa-folder"></i> CSS</span>
+                        <span><i class="far fa-comments"></i> 15 评论</span>
+                    </div>
+                    <p class="post-excerpt">
+                        在移动设备普及的今天，响应式设计已成为网页开发的标准。本文将介绍如何使用CSS媒体查询、弹性盒子和网格布局来创建适应各种屏幕尺寸的网页...
+                    </p>
+                    <a href="#" class="read-more">阅读更多 <i class="fas fa-arrow-right"></i></a>
+                </article>
+            </main>
+            
+            <!-- 侧边栏 -->
+            <aside class="sidebar">
+                <!-- 关于我 -->
+                <div class="card about-me" id="about">
+                    <h3>关于我</h3>
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="梁金华" class="profile-img">
+                    <p>我是梁金华，学号30，数据科学与大数据技术4班。</p>
+                    <p>热爱编程和技术探索，目前专注于Web前端开发、数据结构和算法。</p>
+                    <p>希望通过这个博客记录和分享我的学习历程。</p>
+                    
+                    <div class="contact-links" id="contact">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="far fa-envelope"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- 分类 -->
+                <div class="card categories">
+                    <h3>文章分类</h3>
+                    <ul>
+                        <li><a href="#">前端开发 <span>8</span></a></li>
+                        <li><a href="#">JavaScript <span>6</span></a></li>
+                        <li><a href="#">CSS <span>5</span></a></li>
+                        <li><a href="#">算法与数据结构 <span>4</span></a></li>
+                        <li><a href="#">学习笔记 <span>10</span></a></li>
+                        <li><a href="#">项目经验 <span>3</span></a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>梁金华的博客</h3>
+                    <p>记录学习历程，分享技术心得，探索编程世界。</p>
+                    <p>学号：30 | 数据科学与大数据技术4班</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#blog">博客文章</a></li>
+                        <li><a href="#about">关于我</a></li>
+                        <li><a href="#contact">联系我</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>联系信息</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> liangjinhua30@example.com</li>
+                        <li><i class="fas fa-graduation-cap"></i> 学号：30</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 中国</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 梁金华的博客 | 学号30 | 保留所有权利</p>
+                <p>本网页仅为个人学习使用</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    // 关闭移动端菜单
+                    document.querySelector('.nav-links').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 页面加载时显示欢迎信息
+        window.addEventListener('load', function() {
+            console.log('欢迎访问梁金华的个人博客！学号：30');
+        });
+    </script>
+</body>
+</html>
